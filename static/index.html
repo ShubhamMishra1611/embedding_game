@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedding Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">EMBEDDING<br><span class="accent">GAME</span></h1>
+            <p class="subtitle">Drag the sliders to navigate embedding space and find the target word</p>
+
+            <div class="difficulty-select">
+                <h3>Select Difficulty</h3>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-diff="easy">
+                        <span class="diff-name">Easy</span>
+                        <span class="diff-desc">5 sliders · 2 min</span>
+                    </button>
+                    <button class="diff-btn" data-diff="medium">
+                        <span class="diff-name">Medium</span>
+                        <span class="diff-desc">15 sliders · 3 min</span>
+                    </button>
+                    <button class="diff-btn" data-diff="hard">
+                        <span class="diff-name">Hard</span>
+                        <span class="diff-desc">50 sliders · 5 min</span>
+                    </button>
+                    <button class="diff-btn robot" data-diff="robot">
+                        <span class="diff-name">🤖 Robot</span>
+                        <span class="diff-desc">50 raw dims · 10 min</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="header-left">
+                    <button id="back-btn" class="icon-btn" title="Back to menu">✕</button>
+                    <div class="difficulty-badge" id="diff-badge">EASY</div>
+                </div>
+                <div class="header-center">
+                    <div class="target-display">
+                        <span class="target-label">TARGET</span>
+                        <span class="target-word" id="target-word">???</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="timer" id="timer">2:00</div>
+                </div>
+            </div>
+
+            <!-- Similarity meter -->
+            <div class="similarity-section">
+                <div class="sim-bar-container">
+                    <div class="sim-bar" id="sim-bar"></div>
+                    <span class="sim-label" id="sim-label">0%</span>
+                </div>
+                <div class="temperature" id="temperature">❄️ Cold</div>
+            </div>
+
+            <!-- Current closest word -->
+            <div class="current-word-section">
+                <span class="current-label">Closest word:</span>
+                <span class="current-word" id="current-word">—</span>
+            </div>
+
+            <!-- Sliders -->
+            <div class="sliders-container" id="sliders-container">
+                <!-- Dynamically generated -->
+            </div>
+
+            <!-- Top N nearest -->
+            <div class="nearest-section">
+                <h3>Top 10 Nearest Words</h3>
+                <div class="nearest-list" id="nearest-list">
+                    <!-- Dynamically generated -->
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="game-controls">
+                <button id="randomize-btn" class="ctrl-btn">🎲 Randomize</button>
+                <button id="reset-btn" class="ctrl-btn">↺ Reset</button>
+            </div>
+        </div>
+
+        <!-- Win Screen -->
+        <div id="win-screen" class="screen">
+            <div class="win-content">
+                <h1 class="win-title">🎉 YOU FOUND IT!</h1>
+                <p class="win-word" id="win-word">king</p>
+                <p class="win-time" id="win-time">Time: 0:45</p>
+                <p class="win-moves" id="win-moves">Moves: 123</p>
+                <button id="play-again-btn" class="diff-btn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Lose Screen -->
+        <div id="lose-screen" class="screen">
+            <div class="win-content">
+                <h1 class="lose-title">⏰ Time's Up!</h1>
+                <p class="win-word" id="lose-word">Target was: king</p>
+                <p class="lose-closest" id="lose-closest">You got closest to: queen (0.89)</p>
+                <button id="retry-btn" class="diff-btn">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
